@@ -26,13 +26,9 @@ public class AudioManager : MonoSingleton<AudioManager>
     {
         base.Awake();
         LoadConfig();
+        ApplyCategoryVolumes();
         sourcePool = new AudioSourcePool(transform);
         SetBaseAudio();
-    }
-
-    private void Start()
-    {
-        ApplyCategoryVolumes();
     }
 
     public void ApplyCategoryVolumes()
